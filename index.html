@@ -49,7 +49,7 @@ ul.it{list-style:none;margin:0;padding:0}
 <label for="quem">Quem é você?</label>
 <select id="quem"><option value="">Ver a festa toda</option></select>
 <div aria-live="polite">
-<div class="sum"><span id="rot">Total da festa</span><strong id="tot">R$ 1.274,87</strong></div>
+<div class="sum"><span id="rot">Total da festa</span><strong id="tot">R$ 1.244,87</strong></div>
 <div class="esp" id="esp" aria-hidden="true"></div>
 <ul class="it" id="it"></ul>
 <p id="pg"></p>
@@ -147,11 +147,11 @@ const itens=[
  {k:'j',n:'Jantar',v:431.05,e:431.055},
  {k:'n',n:'Nargas',v:115,e:115},
  {k:'p',n:'Picolé',v:70,e:70},
- {k:'d',n:'Domingo',v:140,e:140}];
+ {k:'d',n:'Domingo',v:110,e:110}];
 // nome, itens de que participou, parte final (igual à planilha)
-const gente=[['Jojo','ajnp',102.13],['Felipeido','ajnpd',122.13],['Correa','np',19.04],['Piva','ajp',87.75],['Douglas','ajnpd',122.13],['Regis','ap',51.83],['Giovanni','ajnpd',122.13],['Reichert','ajnp',102.13],['Pietro','ajpd',107.75],['Tobias','anp',66.21],['Kauan','ajp',87.75],['Adrian','pd',24.67],['Bressa','j',35.92],['Sassá','ajp',87.75],['Rodolfo','jpd',60.59],['Pilão','jnp',54.96],['Giovanna','d',20]]
+const gente=[['Jojo','ajnp',102.13],['Felipeido','ajnpd',117.84],['Correa','np',19.04],['Piva','ajp',87.75],['Douglas','ajnpd',117.85],['Regis','ap',51.83],['Giovanni','ajnpd',117.84],['Reichert','ajnp',102.13],['Pietro','ajpd',103.47],['Tobias','anp',66.20],['Kauan','ajp',87.76],['Adrian','pd',20.38],['Bressa','j',35.92],['Sassá','ajp',87.75],['Rodolfo','jpd',56.30],['Pilão','jnp',54.97],['Giovanna','d',15.71]]
  .sort((x,y)=>x[0].localeCompare(y[0],'pt'));
-const pagos=[['Hobe',667.17,'compras do almoço e do jantar'],['Reichert',282.70,'compras do jantar'],['Pietro',140,'Domingo'],['Felipeido',115,'Nargas'],['Correa',70,'Picolé']];
+const pagos=[['Hobe',667.17,'compras do almoço e do jantar'],['Reichert',282.70,'compras do jantar'],['Pietro',110,'Domingo'],['Felipeido',115,'Nargas'],['Correa',70,'Picolé']];
 const $=i=>document.getElementById(i);
 const f=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 for(const t of itens)t.q=gente.filter(g=>g[1].includes(t.k)).length;
@@ -167,7 +167,7 @@ const mostra=()=>{
  const g=gente.find(x=>x[0]===$('quem').value);
  const l=g?linhas(g):itens.map(t=>({t,v:t.v,s:`${t.q} pessoas, R$ ${f(t.e/t.q)} cada`}));
  $('rot').textContent=g?`Parte de ${g[0]}`:'Total da festa';
- $('tot').textContent='R$ '+f(g?g[2]:1274.87);
+ $('tot').textContent='R$ '+f(g?g[2]:1244.87);
  $('esp').innerHTML=l.map(x=>`<i style="--c:var(--${x.t.k});flex:${x.v} 1 0"></i>`).join('');
  $('it').innerHTML=l.map(x=>`<li><i style="--c:var(--${x.t.k})"></i><span>${x.t.n}<small>${x.s}</small></span><b>${f(x.v)}</b></li>`).join('');
  const p=g&&pagos.find(x=>x[0]===g[0]);
