@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Contas da festa</title>
+<meta name="description" content="Confira a sua parte. Ainda não transfira nada.">
+<meta property="og:title" content="Contas da festa">
+<meta property="og:description" content="Confira a sua parte. Ainda não transfira nada.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d100e);--ink:light-dark(#2a0f0b,#fbeae4);--soft:light-dark(#74534c,#c9a79e);--line:light-dark(#ecdcd7,#43271f);--red:light-dark(#b3201a,#98190f);
+--a:light-dark(#5b160f,#b9584a);--j:light-dark(#f47b3a,#ff9457);--n:#2fae9e;--p:light-dark(#f27fb5,#ff9fce);--d:light-dark(#f2b705,#ffcf3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.in{max-width:640px;margin:auto;padding:36px 20px}
+h1{font:400 clamp(36px,10vw,52px)/1.05 "Alfa Slab One",Rubik,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:400 26px/1.15 "Alfa Slab One",Rubik,serif;margin:0 0 16px}
+p{margin:0}small{font-size:14px;color:var(--soft)}
+section{border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;--a:#3d0d09;--j:#ff9457;--n:#45c1b0;--p:#ff9fce;--d:#ffcf3a}
+header p b{font-weight:700}
+label{display:block;margin:24px 0 6px;font-weight:500}
+select{width:100%;height:52px;padding:0 44px 0 16px;font:500 18px Rubik,system-ui,sans-serif;color:#2a0f0b;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23b3201a' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 18px center;border:0;border-radius:10px;appearance:none;color-scheme:light}
+select:focus-visible{outline:3px solid #ffcf3a;outline-offset:3px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin-top:26px}
+.sum strong{font:400 40px/1.1 "Alfa Slab One",Rubik,serif;white-space:nowrap}
+.esp{position:relative;display:flex;align-items:center;gap:3px;height:84px;margin:14px 0 10px;padding:0 34px 0 30px}
+.esp::before{content:"";position:absolute;left:0;right:0;top:39px;height:6px;background:linear-gradient(#ffe9bd,#d3a45e);clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%)}
+.esp i{position:relative;height:60px;min-width:14px;background:var(--c);border-radius:18px 14px 20px 15px/20px 24px 18px 22px;box-shadow:inset 0 7px 0 -3px #ffffff40,inset 0 -9px 0 -2px #00000026;transition:flex-grow .35s}
+.esp i:nth-child(even){height:70px;border-radius:14px 20px 16px 18px/24px 18px 22px 20px}
+ul.it{list-style:none;margin:0;padding:0}
+.it li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:0 12px;padding:9px 0;border-top:1px solid #ffffff3d}
+.it i{width:20px;height:20px;border-radius:7px;background:var(--c)}
+.it small{display:block;color:#ffe3dc}.it b{font-size:18px;font-weight:500}
+#pg{margin-top:12px;padding:10px 14px;background:#00000030;border-radius:10px}#pg:empty{display:none}
+</style>
+<header><div class="in">
+<h1>Contas da festa</h1>
+<p>Confira se a sua parte está certa. <b>Ainda não transfira nada.</b></p>
+<label for="quem">Quem é você?</label>
+<select id="quem"><option value="">Ver a festa toda</option></select>
+<div aria-live="polite">
+<div class="sum"><span id="rot">Total da festa</span><strong id="tot">R$ 1.274,87</strong></div>
+<div class="esp" id="esp" aria-hidden="true"></div>
+<ul class="it" id="it"></ul>
+<p id="pg"></p>
+</div>
+</div></header>
+
+<style>
+.reg{margin:0 0 22px;padding:0;list-style:none}
+.reg li{padding:10px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+.ref th,.ref td{padding:9px 0;text-align:right;border-bottom:1px solid var(--line);font-size:15px}
+.ref th:first-child{text-align:left}.ref thead th{font-size:14px;font-weight:400;color:var(--soft)}.ref tbody th{font-weight:500}.ref td:last-child{font-weight:700}
+</style>
+<section><div class="in">
+<h2>Como dividimos</h2>
+<ul class="reg">
+<li>Cada gasto foi dividido <b>só entre quem participou</b> dele.</li>
+<li>Carnes e pães foram somados e divididos <b>meio a meio</b> entre almoço e jantar.</li>
+<li>Extras são o resto das compras: carvão, refrigerante, farofa, gelo etc.</li>
+<li>Compras pessoais de Hobe e Reichert ficaram de fora.</li>
+<li>Hobe cedeu a casa, então não divide nada.</li>
+</ul>
+<table class="ref"><thead><tr><th>Em R$</th><th>Carnes</th><th>Pães</th><th>Extras</th><th>Total</th></tr></thead>
+<tbody><tr><th>Almoço</th><td>300,95</td><td>38,21</td><td>179,66</td><td>518,82</td></tr>
+<tr><th>Jantar</th><td>300,95</td><td>38,20</td><td>91,90</td><td>431,05</td></tr></tbody></table>
+</div></section>
+
+<style>
+.mat thead th{height:78px;padding:0 0 8px;vertical-align:bottom;font-size:14px;font-weight:500}
+.mat thead span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg)}
+.mat th:first-child{text-align:left}.mat th:last-child,.mat td:last-child{text-align:right}
+.mat tbody th{font-weight:500;padding:0 6px 0 0}
+.mat td{height:40px;padding:0 2px;text-align:center}
+.mat tbody tr{border-top:1px solid var(--line)}
+.mat i{display:block;height:22px;border-radius:8px 7px 9px 7px;background:var(--c)}
+.mat i.no{height:3px;border-radius:2px;background:var(--line)}
+.mat td:last-child{padding-left:8px;font-weight:700;width:68px}
+.mat tr.me{background:color-mix(in srgb,var(--red) 13%,transparent)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<section><div class="in">
+<h2>Quem participou do quê</h2>
+<table class="mat"><thead><tr id="cab"></tr></thead><tbody id="mat"></tbody></table>
+<p style="margin-top:12px"><small>Valores em R$. Pode haver diferença de 1 centavo por arredondamento.</small></p>
+</div></section>
+
+<style>
+.pag div{padding:9px 0}
+.pag p{display:flex;justify-content:space-between;gap:12px}
+.pag b{font-weight:500}
+.pag i{display:block;height:12px;margin-top:5px;border-radius:6px;background:var(--red)}
+footer{background:var(--red);color:#fff}footer .in{padding-block:28px}
+</style>
+<section><div class="in">
+<h2>O que já foi pago</h2>
+<div class="pag" id="pag"></div>
+</div></section>
+<style>
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 20px}
+figure{margin:0}
+figure button{display:block;width:100%;height:260px;padding:0;border:0;border-radius:10px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--line)}
+figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+figure button span{position:absolute;right:10px;bottom:10px;padding:7px 12px;border-radius:8px;background:#2a0f0b;color:#fff;font:500 14px Rubik,system-ui,sans-serif}
+button:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+figcaption h3{margin:12px 0 4px;font-size:17px;font-weight:700}
+dl{margin:0 0 6px}dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}dd{margin:0}
+dl div:last-child{font-weight:700}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#2a0f0b;overflow:auto}
+dialog img{display:block;width:max(100%,820px);max-width:1065px;margin:auto}
+dialog button{position:fixed;top:14px;right:14px;height:46px;padding:0 20px;border:0;border-radius:10px;background:#ffcf3a;color:#2a0f0b;font:700 16px Rubik,system-ui,sans-serif;cursor:pointer;z-index:1}
+</style>
+<section><div class="in">
+<h2>Comprovantes do mercado</h2>
+<div class="cps">
+<figure><button type="button" data-img="comprovante-hobe.jpg"><img src="comprovante-hobe.jpg" alt="Nota do mercado paga por Hobe, total de R$ 860,79"><span>Ampliar</span></button>
+<figcaption><h3>Hobe</h3>
+<dl><div><dt>Total pago</dt><dd>860,79</dd></div><div><dt>Compras pessoais</dt><dd>−193,62</dd></div><div><dt>Entrou na divisão</dt><dd>667,17</dd></div></dl>
+<small>Pessoais: papel, espetos, pratos, chopps e Monster.</small></figcaption></figure>
+<figure><button type="button" data-img="comprovante-reichert.jpg"><img src="comprovante-reichert.jpg" alt="Nota do mercado paga por Reichert, total de R$ 348,39"><span>Ampliar</span></button>
+<figcaption><h3>Reichert</h3>
+<dl><div><dt>Total pago</dt><dd>348,39</dd></div><div><dt>Compras pessoais</dt><dd>−65,69</dd></div><div><dt>Entrou na divisão</dt><dd>282,70</dd></div></dl>
+<small>Pessoais: chopps e Monster.</small></figcaption></figure>
+</div>
+</div></section>
+<dialog id="zoom" aria-label="Comprovante ampliado"><button type="button" id="fecha">Fechar</button><img id="grande" alt=""></dialog>
+<footer><div class="in">
+<p><b>Viu algo errado?</b> Fale com o Giovanni. Depois que todos conferirem, esta página vai mostrar quanto cada um transfere e para quem.</p>
+</div></footer>
+
+<script>
+{
+// v = valor mostrado, e = valor exato usado na divisão
+const itens=[
+ {k:'a',n:'Almoço',v:518.82,e:518.815},
+ {k:'j',n:'Jantar',v:431.05,e:431.055},
+ {k:'n',n:'Nargas',v:115,e:115},
+ {k:'p',n:'Picolé',v:70,e:70},
+ {k:'d',n:'Domingo',v:140,e:140}];
+// nome, itens de que participou, parte final (igual à planilha)
+const gente=[['Jojo','ajnp',102.13],['Felipeido','ajnpd',122.13],['Correa','np',19.04],['Piva','ajp',87.75],['Douglas','ajnpd',122.13],['Regis','ap',51.83],['Giovanni','ajnpd',122.13],['Reichert','ajnp',102.13],['Pietro','ajpd',107.75],['Tobias','anp',66.21],['Kauan','ajp',87.75],['Adrian','pd',24.67],['Bressa','j',35.92],['Sassá','ajp',87.75],['Rodolfo','jpd',60.59],['Pilão','jnp',54.96],['Giovanna','d',20]]
+ .sort((x,y)=>x[0].localeCompare(y[0],'pt'));
+const pagos=[['Hobe',667.17,'compras do almoço e do jantar'],['Reichert',282.70,'compras do jantar'],['Pietro',140,'Domingo'],['Felipeido',115,'Nargas'],['Correa',70,'Picolé']];
+const $=i=>document.getElementById(i);
+const f=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+for(const t of itens)t.q=gente.filter(g=>g[1].includes(t.k)).length;
+
+// reparte os centavos para que as linhas somem exatamente a parte da pessoa
+const linhas=g=>{
+ const l=itens.filter(t=>g[1].includes(t.k)).map(t=>{const c=t.e/t.q*100;return{t,c:Math.floor(c+1e-6),r:c-Math.floor(c+1e-6)}});
+ let falta=Math.round(g[2]*100)-l.reduce((s,x)=>s+x.c,0);
+ for(const x of [...l].sort((x,y)=>y.r-x.r))if(falta>0){x.c++;falta--}
+ return l.map(x=>({t:x.t,v:x.c/100,s:`dividido por ${x.t.q}`}));
+};
+const mostra=()=>{
+ const g=gente.find(x=>x[0]===$('quem').value);
+ const l=g?linhas(g):itens.map(t=>({t,v:t.v,s:`${t.q} pessoas, R$ ${f(t.e/t.q)} cada`}));
+ $('rot').textContent=g?`Parte de ${g[0]}`:'Total da festa';
+ $('tot').textContent='R$ '+f(g?g[2]:1274.87);
+ $('esp').innerHTML=l.map(x=>`<i style="--c:var(--${x.t.k});flex:${x.v} 1 0"></i>`).join('');
+ $('it').innerHTML=l.map(x=>`<li><i style="--c:var(--${x.t.k})"></i><span>${x.t.n}<small>${x.s}</small></span><b>${f(x.v)}</b></li>`).join('');
+ const p=g&&pagos.find(x=>x[0]===g[0]);
+ $('pg').textContent=p?`Você já pagou R$ ${f(p[1])} (${p[2]}). Isso entra no acerto final.`:'';
+ document.querySelectorAll('#mat tr').forEach(r=>r.classList.toggle('me',!!g&&r.dataset.n===g[0]));
+};
+$('quem').insertAdjacentHTML('beforeend',gente.map(g=>`<option>${g[0]}</option>`).join(''));
+$('cab').innerHTML='<th>Pessoa</th>'+itens.map(t=>`<th><span>${t.n}</span></th>`).join('')+'<th>Parte</th>';
+$('mat').innerHTML=gente.map(g=>`<tr data-n="${g[0]}"><th>${g[0]}</th>${itens.map(t=>g[1].includes(t.k)?`<td><i style="--c:var(--${t.k})"></i><span class="vh">sim</span></td>`:'<td><i class="no"></i><span class="vh">não</span></td>').join('')}<td>${f(g[2])}</td></tr>`).join('');
+$('pag').innerHTML=pagos.map(p=>`<div><p><span><b>${p[0]}</b> <small>${p[2]}</small></span><b>${f(p[1])}</b></p><i style="width:${p[1]/667.17*100}%"></i></div>`).join('');
+$('quem').addEventListener('change',mostra);
+document.querySelectorAll('[data-img]').forEach(b=>b.addEventListener('click',()=>{const g=$('grande');g.src=b.dataset.img;g.alt=b.querySelector('img').alt;$('zoom').showModal();$('zoom').scrollTo(0,0)}));
+$('fecha').addEventListener('click',()=>$('zoom').close());
+mostra();
+}
+</script>
+</body>
+</html>
