@@ -141,31 +141,36 @@ dialog button{position:fixed;top:14px;right:14px;height:46px;padding:0 20px;bord
 
 <script>
 {
-// v = valor mostrado, e = valor exato usado na divisão
+// v = valor mostrado, e = valor exato usado na divisão, fixo = parte combinada de alguém; o resto é dividido igualmente
 const itens=[
  {k:'a',n:'Almoço',v:518.82,e:518.815},
  {k:'j',n:'Jantar',v:431.05,e:431.055},
- {k:'n',n:'Nargas',v:115,e:115},
+ {k:'n',n:'Nargas',v:115,e:115,fixo:{Piva:34.5}},
  {k:'p',n:'Picolé',v:70,e:70},
  {k:'d',n:'Domingo',v:110,e:110}];
 // nome, itens de que participou, parte final (igual à planilha)
-const gente=[['Jojo','ajnp',102.13],['Felipeido','ajnpd',117.84],['Correa','np',19.04],['Piva','ajp',87.75],['Douglas','ajnpd',117.85],['Regis','ap',51.83],['Giovanni','ajnpd',117.84],['Reichert','ajnp',102.13],['Pietro','ajpd',103.47],['Tobias','anp',66.20],['Kauan','ajp',87.76],['Adrian','pd',20.38],['Bressa','j',35.92],['Sassá','ajp',87.75],['Rodolfo','jpd',56.30],['Pilão','jnp',54.97],['Giovanna','d',15.71]]
+const gente=[['Jojo','ajnp',97.82],['Felipeido','ajnp',97.81],['Correa','np',14.73],['Piva','ajnp',122.25],['Douglas','ajnpd',116.15],['Regis','ap',51.83],['Giovanni','ajnpd',116.15],['Reichert','ajnp',97.82],['Pietro','ajpd',106.08],['Tobias','anp',61.90],['Kauan','ajp',87.75],['Adrian','pd',23.00],['Bressa','j',35.92],['Sassá','ajp',87.76],['Rodolfo','jpd',58.92],['Pilão','jnp',50.65],['Giovanna','d',18.33]]
  .sort((x,y)=>x[0].localeCompare(y[0],'pt'));
 const pagos=[['Hobe',667.17,'compras do almoço e do jantar'],['Reichert',282.70,'compras do jantar'],['Pietro',110,'Domingo'],['Felipeido',115,'Nargas'],['Correa',70,'Picolé']];
 const $=i=>document.getElementById(i);
 const f=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-for(const t of itens)t.q=gente.filter(g=>g[1].includes(t.k)).length;
+for(const t of itens){
+ t.fixo??={};
+ t.q=gente.filter(g=>g[1].includes(t.k)&&!(g[0] in t.fixo)).length;
+ t.resto=t.e-Object.values(t.fixo).reduce((s,x)=>s+x,0);
+}
+const pct=(x,t)=>Math.round(x/t.e*100)+'%';
 
 // reparte os centavos para que as linhas somem exatamente a parte da pessoa
 const linhas=g=>{
- const l=itens.filter(t=>g[1].includes(t.k)).map(t=>{const c=t.e/t.q*100;return{t,c:Math.floor(c+1e-6),r:c-Math.floor(c+1e-6)}});
+ const l=itens.filter(t=>g[1].includes(t.k)).map(t=>{const c=(t.fixo[g[0]]??t.resto/t.q)*100;return{t,c:Math.floor(c+1e-6),r:c-Math.floor(c+1e-6)}});
  let falta=Math.round(g[2]*100)-l.reduce((s,x)=>s+x.c,0);
  for(const x of [...l].sort((x,y)=>y.r-x.r))if(falta>0){x.c++;falta--}
- return l.map(x=>({t:x.t,v:x.c/100,s:`dividido por ${x.t.q}`}));
+ return l.map(x=>({t:x.t,v:x.c/100,s:g[0] in x.t.fixo?`${pct(x.t.fixo[g[0]],x.t)} do total`:`${x.t.resto<x.t.e?pct(x.t.resto,x.t)+' ':''}dividido por ${x.t.q}`}));
 };
 const mostra=()=>{
  const g=gente.find(x=>x[0]===$('quem').value);
- const l=g?linhas(g):itens.map(t=>({t,v:t.v,s:`${t.q} pessoas, R$ ${f(t.e/t.q)} cada`}));
+ const l=g?linhas(g):itens.map(t=>({t,v:t.v,s:Object.keys(t.fixo).map(n=>`${n} ${pct(t.fixo[n],t)}; outras `).join('')+`${t.q} pessoas, R$ ${f(t.resto/t.q)} cada`}));
  $('rot').textContent=g?`Parte de ${g[0]}`:'Total da festa';
  $('tot').textContent='R$ '+f(g?g[2]:1244.87);
  $('esp').innerHTML=l.map(x=>`<i style="--c:var(--${x.t.k});flex:${x.v} 1 0"></i>`).join('');
