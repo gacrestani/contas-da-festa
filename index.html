@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Contas da festa</title>
-<meta name="description" content="Confira a sua parte. Ainda não transfira nada.">
+<meta name="description" content="Veja quanto você transfere e para quem.">
 <meta property="og:title" content="Contas da festa">
-<meta property="og:description" content="Confira a sua parte. Ainda não transfira nada.">
+<meta property="og:description" content="Veja quanto você transfere e para quem.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;700&display=swap">
@@ -41,11 +41,11 @@ ul.it{list-style:none;margin:0;padding:0}
 .it li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:0 12px;padding:9px 0;border-top:1px solid #ffffff3d}
 .it i{width:20px;height:20px;border-radius:7px;background:var(--c)}
 .it small{display:block;color:#ffe3dc}.it b{font-size:18px;font-weight:500}
-#pg{margin-top:12px;padding:10px 14px;background:#00000030;border-radius:10px}#pg:empty{display:none}
+#pg{margin-top:12px;padding:12px 14px;font-size:18px;background:#00000030;border-radius:10px}#pg:empty{display:none}
 </style>
 <header><div class="in">
 <h1>Contas da festa</h1>
-<p>Confira se a sua parte está certa. <b>Ainda não transfira nada.</b></p>
+<p>Escolha seu nome para ver <b>quanto transferir e para quem</b>.</p>
 <label for="quem">Quem é você?</label>
 <select id="quem"><option value="">Ver a festa toda</option></select>
 <div aria-live="polite">
@@ -55,6 +55,20 @@ ul.it{list-style:none;margin:0;padding:0}
 <p id="pg"></p>
 </div>
 </div></header>
+
+<style>
+.ace{width:100%;border-collapse:collapse}
+.ace th,.ace td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.ace td{text-align:right;font-weight:500}
+.ace .rec th,.ace .rec td{padding-top:20px;border-bottom:2px solid var(--red);font-size:18px;font-weight:700}
+.ace tbody:first-child .rec th,.ace tbody:first-child .rec td{padding-top:0}
+.ace tr.me{background:color-mix(in srgb,var(--red) 13%,transparent)}
+</style>
+<section><div class="in">
+<h2>Quem paga quem</h2>
+<table class="ace" id="ace"></table>
+<p style="margin-top:12px"><small>Valores em R$. Alguns pagamentos foram divididos entre duas pessoas para fechar a conta.</small></p>
+</div></section>
 
 <style>
 .reg{margin:0 0 22px;padding:0;list-style:none}
@@ -136,7 +150,7 @@ dialog button{position:fixed;top:14px;right:14px;height:46px;padding:0 20px;bord
 </div></section>
 <dialog id="zoom" aria-label="Comprovante ampliado"><button type="button" id="fecha">Fechar</button><img id="grande" alt=""></dialog>
 <footer><div class="in">
-<p><b>Viu algo errado?</b> Fale com o Giovanni. Depois que todos conferirem, esta página vai mostrar quanto cada um transfere e para quem.</p>
+<p><b>Viu algo errado?</b> Fale com o Giovanni antes de transferir.</p>
 </div></footer>
 
 <script>
@@ -152,6 +166,8 @@ const itens=[
 const gente=[['Jojo','ajnp',97.82],['Felipeido','ajnp',97.81],['Correa','np',14.73],['Piva','ajnp',122.25],['Douglas','ajnpd',116.15],['Regis','ap',51.83],['Giovanni','ajnpd',116.15],['Reichert','ajnp',97.82],['Pietro','ajpd',106.08],['Tobias','anp',61.90],['Kauan','ajp',87.75],['Adrian','pd',23.00],['Bressa','j',35.92],['Sassá','ajp',87.76],['Rodolfo','jpd',58.92],['Pilão','jnp',50.65],['Giovanna','d',18.33]]
  .sort((x,y)=>x[0].localeCompare(y[0],'pt'));
 const pagos=[['Hobe',667.17,'compras do almoço e do jantar'],['Reichert',282.70,'compras do jantar'],['Pietro',110,'Domingo'],['Felipeido',115,'Nargas'],['Correa',70,'Picolé']];
+// quem paga, para quem, quanto (igual à aba Pagamentos da planilha)
+const acerto=[['Piva','Hobe',122.25],['Douglas','Hobe',116.15],['Giovanni','Hobe',116.15],['Jojo','Hobe',97.82],['Sassá','Hobe',87.76],['Kauan','Hobe',87.75],['Tobias','Hobe',39.29],['Tobias','Reichert',22.61],['Rodolfo','Reichert',58.92],['Regis','Reichert',51.83],['Pilão','Reichert',50.65],['Bressa','Reichert',0.87],['Bressa','Correa',35.05],['Adrian','Correa',20.22],['Adrian','Felipeido',2.78],['Giovanna','Felipeido',14.41],['Giovanna','Pietro',3.92]];
 const $=i=>document.getElementById(i);
 const f=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 for(const t of itens){
@@ -168,20 +184,29 @@ const linhas=g=>{
  for(const x of [...l].sort((x,y)=>y.r-x.r))if(falta>0){x.c++;falta--}
  return l.map(x=>({t:x.t,v:x.c/100,s:g[0] in x.t.fixo?`${pct(x.t.fixo[g[0]],x.t)} do total`:`${x.t.resto<x.t.e?pct(x.t.resto,x.t)+' ':''}dividido por ${x.t.q}`}));
 };
+const lista=new Intl.ListFormat('pt-BR');
+const soma=l=>l.reduce((s,x)=>s+x[2],0);
+const acertoDe=n=>{
+ const p=pagos.find(x=>x[0]===n),paga=acerto.filter(x=>x[0]===n),recebe=acerto.filter(x=>x[1]===n);
+ return (p?`Você já pagou R$&nbsp;${f(p[1])} (${p[2]}). `:'')
+  +(paga.length?`Transfira ${lista.format(paga.map(x=>`<b>R$&nbsp;${f(x[2])}</b> para <b>${x[1]}</b>`))}.`:'')
+  +(recebe.length?`Você recebe <b>R$&nbsp;${f(soma(recebe))}</b>${recebe.length>1?': '+lista.format(recebe.map(x=>`R$&nbsp;${f(x[2])} de ${x[0]}`)):` de ${recebe[0][0]}`}.`:'');
+};
 const mostra=()=>{
- const g=gente.find(x=>x[0]===$('quem').value);
+ // Hobe não divide nada, mas recebe
+ const quem=$('quem').value,g=quem==='Hobe'?['Hobe','',0]:gente.find(x=>x[0]===quem);
  const l=g?linhas(g):itens.map(t=>({t,v:t.v,s:Object.keys(t.fixo).map(n=>`${n} ${pct(t.fixo[n],t)}; outras `).join('')+`${t.q} pessoas, R$ ${f(t.resto/t.q)} cada`}));
  $('rot').textContent=g?`Parte de ${g[0]}`:'Total da festa';
  $('tot').textContent='R$ '+f(g?g[2]:1244.87);
  $('esp').innerHTML=l.map(x=>`<i style="--c:var(--${x.t.k});flex:${x.v} 1 0"></i>`).join('');
  $('it').innerHTML=l.map(x=>`<li><i style="--c:var(--${x.t.k})"></i><span>${x.t.n}<small>${x.s}</small></span><b>${f(x.v)}</b></li>`).join('');
- const p=g&&pagos.find(x=>x[0]===g[0]);
- $('pg').textContent=p?`Você já pagou R$ ${f(p[1])} (${p[2]}). Isso entra no acerto final.`:'';
- document.querySelectorAll('#mat tr').forEach(r=>r.classList.toggle('me',!!g&&r.dataset.n===g[0]));
+ $('pg').innerHTML=g?acertoDe(g[0]):'';
+ document.querySelectorAll('#mat tr,#ace tr').forEach(r=>r.classList.toggle('me',!!g&&r.dataset.n===g[0]));
 };
-$('quem').insertAdjacentHTML('beforeend',gente.map(g=>`<option>${g[0]}</option>`).join(''));
+$('quem').insertAdjacentHTML('beforeend',[...gente.map(g=>g[0]),'Hobe'].sort((x,y)=>x.localeCompare(y,'pt')).map(n=>`<option>${n}</option>`).join(''));
 $('cab').innerHTML='<th>Pessoa</th>'+itens.map(t=>`<th><span>${t.n}</span></th>`).join('')+'<th>Parte</th>';
 $('mat').innerHTML=gente.map(g=>`<tr data-n="${g[0]}"><th>${g[0]}</th>${itens.map(t=>g[1].includes(t.k)?`<td><i style="--c:var(--${t.k})"></i><span class="vh">sim</span></td>`:'<td><i class="no"></i><span class="vh">não</span></td>').join('')}<td>${f(g[2])}</td></tr>`).join('');
+$('ace').innerHTML=[...new Set(acerto.map(x=>x[1]))].map(r=>{const l=acerto.filter(x=>x[1]===r);return `<tbody><tr class="rec" data-n="${r}"><th scope="rowgroup">${r} recebe</th><td>${f(soma(l))}</td></tr>`+l.map(x=>`<tr data-n="${x[0]}"><th scope="row">${x[0]}</th><td>${f(x[2])}</td></tr>`).join('')+'</tbody>'}).join('');
 $('pag').innerHTML=pagos.map(p=>`<div><p><span><b>${p[0]}</b> <small>${p[2]}</small></span><b>${f(p[1])}</b></p><i style="width:${p[1]/667.17*100}%"></i></div>`).join('');
 $('quem').addEventListener('change',mostra);
 document.querySelectorAll('[data-img]').forEach(b=>b.addEventListener('click',()=>{const g=$('grande');g.src=b.dataset.img;g.alt=b.querySelector('img').alt;$('zoom').showModal();$('zoom').scrollTo(0,0)}));
